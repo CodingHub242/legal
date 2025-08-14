@@ -1,0 +1,7 @@
+{
+  "name": "legal-services-ionic-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
