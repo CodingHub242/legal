@@ -1,0 +1,170 @@
+<ion-header class="admin-services-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin-dashboard"></ion-back-button>
+    </ion-buttons>
+   
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="admin-services-content">
+  <ion-card class="admin-card">
+    <ion-card-header class="admin-card-header">
+      <ion-card-title class="admin-card-title">{{ isEditing ? 'Edit Service' : 'Manage Services' }}</ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content class="admin-card-content">
+      <div class="main-service-form">
+        <h2 class="main-service-form-title">{{ isEditing ? 'Edit Service' : 'Create New Service' }}</h2>
+        
+        <div class="main-form-section">
+          <h3 class="main-form-section-title">Service Information</h3>
+          
+          <ion-item class="main-form-item">
+            <ion-label class="main-form-label" position="stacked">Service Name</ion-label>
+            <ion-input class="main-form-input" [(ngModel)]="newService.name" placeholder="Enter service name"></ion-input>
+          </ion-item>
+          
+          <ion-item class="main-form-item">
+            <ion-label class="main-form-label" position="stacked">Description</ion-label>
+            <ion-textarea class="main-form-textarea" [(ngModel)]="newService.description" placeholder="Enter service description"></ion-textarea>
+          </ion-item>
+          
+          <ion-item class="main-form-item">
+            <ion-label class="main-form-label" position="stacked">Category</ion-label>
+            <ion-input class="main-form-input" [(ngModel)]="newService.category" placeholder="Enter category"></ion-input>
+          </ion-item>
+          
+          <ion-item class="main-form-item">
+            <ion-label class="main-form-label">Active</ion-label>
+            <ion-toggle class="main-form-toggle" [(ngModel)]="newService.isActive"></ion-toggle>
+          </ion-item>
+        </div>
+      </div>
+      
+      <ion-card class="field-card">
+        <ion-card-header class="field-card-header">
+          <ion-card-title class="field-card-title">Form Fields</ion-card-title>
+          <ion-button fill="clear" (click)="addField()">
+            <ion-icon name="add" slot="start"></ion-icon>
+            Add Field
+          </ion-button>
+        </ion-card-header>
+        
+        <ion-card-content class="field-card-content">
+          <div *ngFor="let field of newService.formFields; let i = index" class="field-item">
+            <div class="field-item-header">
+              <h3 class="field-item-title">Field {{ i + 1 }}</h3>
+              <ion-button class="admin-button-danger" fill="clear" (click)="removeField(i)" size="small">
+                <ion-icon name="trash" slot="start"></ion-icon>
+                Remove
+              </ion-button>
+            </div>
+            
+            <ion-item class="admin-item">
+              <ion-label class="admin-label" position="stacked">Field Name</ion-label>
+              <ion-input class="admin-input" [(ngModel)]="field.name" placeholder="Field name"></ion-input>
+            </ion-item>
+            
+            <ion-item class="admin-item">
+              <ion-label class="admin-label" position="stacked">Label</ion-label>
+              <ion-input class="admin-input" [(ngModel)]="field.label" placeholder="Field label"></ion-input>
+            </ion-item>
+            
+            <ion-item class="admin-item">
+              <ion-label class="admin-label" position="stacked">Type</ion-label>
+              <ion-select class="admin-select" [(ngModel)]="field.type">
+                <ion-select-option value="text">Text</ion-select-option>
+                <ion-select-option value="email">Email</ion-select-option>
+                <ion-select-option value="number">Number</ion-select-option>
+                <ion-select-option value="textarea">Textarea</ion-select-option>
+                <ion-select-option value="date">Date</ion-select-option>
+                <ion-select-option value="select">Select</ion-select-option>
+              </ion-select>
+            </ion-item>
+            
+            <ion-item class="admin-item" *ngIf="field.type === 'select'">
+              <ion-label class="admin-label" position="stacked">Options (comma separated)</ion-label>
+              <ion-input class="admin-input" [(ngModel)]="field.options" placeholder="Option1, Option2, Option3"></ion-input>
+            </ion-item>
+            
+            <ion-item class="admin-item">
+              <ion-label class="admin-label">Required</ion-label>
+              <ion-toggle class="admin-toggle" [(ngModel)]="field.required"></ion-toggle>
+            </ion-item>
+            
+            <ion-item class="admin-item">
+              <ion-label class="admin-label" position="stacked">Placeholder</ion-label>
+              <ion-input class="admin-input" [(ngModel)]="field.placeholder" placeholder="Field placeholder"></ion-input>
+            </ion-item>
+          </div>
+          
+          <ion-button class="admin-button" (click)="addField()" *ngIf="newService.formFields.length === 0">
+            <ion-icon name="add" slot="start"></ion-icon>
+            Add First Field
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+      
+      <div class="main-form-actions">
+        <h3 class="main-form-actions-title">Service Actions</h3>
+        <ion-button class="main-form-button" (click)="saveService()">
+          {{ isEditing ? 'Update Service' : 'Add Service' }}
+        </ion-button>
+        
+        <ion-button class="main-form-button-outline" fill="outline" (click)="cancelEdit()" *ngIf="isEditing">
+          Cancel Edit
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+  
+  <ion-card class="services-list-card">
+    <ion-card-header class="services-list-header">
+      <ion-card-title class="services-list-title">Existing Services</ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content class="services-list-content">
+      <ion-list class="services-list">
+        <ion-item class="service-item" *ngFor="let service of services">
+          <ion-label>
+            <h2 class="service-name">{{ service.name }}</h2>
+            <p class="service-description">{{ service.description }}</p>
+            <div class="service-meta">
+              <span class="service-category">{{ service.category }}</span>
+              <span class="service-status" [ngClass]="{'service-status-active': service.isActive, 'service-status-inactive': !service.isActive}">
+                {{ service.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </div>
+          </ion-label>
+          <div class="service-actions">
+            <ion-button class="service-action-button" fill="clear" (click)="editService(service)">
+              <ion-icon name="create"></ion-icon>
+            </ion-button>
+            <ion-button class="service-action-button-danger" fill="clear" (click)="deleteService(service.id)">
+              <ion-icon name="trash"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+  
+  <ion-card class="admin-card">
+    <ion-card-header class="admin-card-header">
+      <ion-card-title class="admin-card-title">Admin Tools</ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content class="admin-card-content">
+      <ion-button expand="block" class="admin-button" (click)="navigateToSubmissions()">
+        <ion-icon name="document-text" slot="start"></ion-icon>
+        Manage Form Submissions
+      </ion-button>
+      
+      <ion-button expand="block" class="admin-button" (click)="navigateToFiles()" style="margin-top: 15px;">
+        <ion-icon name="folder" slot="start"></ion-icon>
+        Manage Files
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

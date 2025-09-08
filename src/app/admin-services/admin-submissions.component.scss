@@ -1,0 +1,502 @@
+.admin-content {
+  --background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header Styles */
+.admin-header {
+  --background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  --color: white;
+}
+
+.admin-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  font-size: 20px;
+}
+
+/* Stats Container */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  padding: 20px 15px 10px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card ion-card-content {
+  padding: 20px 15px;
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.stat-icon.primary {
+  color: #1e3c72;
+}
+
+.stat-icon.warning {
+  color: #ffc107;
+}
+
+.stat-icon.success {
+  color: #28a745;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+/* Filter Card */
+.filter-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin: 15px;
+  overflow: hidden;
+}
+
+.filter-card ion-card-header {
+  background: #f8f9ff;
+  border-bottom: 1px solid #eef2f7;
+  padding: 18px 20px;
+}
+
+.filter-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e3c72;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-title ion-icon {
+  font-size: 20px;
+}
+
+.filter-card ion-card-content {
+  padding: 20px;
+}
+
+.filter-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.filter-item {
+  --background: #f8f9ff;
+  --border-radius: 12px;
+  --padding-start: 15px;
+  --padding-end: 15px;
+  --inner-padding-end: 0;
+}
+
+.filter-item ion-input {
+  --background: transparent;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+}
+
+.filter-item ion-select {
+  --placeholder-color: #6c757d;
+  --placeholder-opacity: 1;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.search-input {
+  --background: #f8f9ff;
+  --border-radius: 12px;
+  --padding-start: 15px;
+}
+
+/* Submissions Card */
+.submissions-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin: 0 15px 25px;
+  overflow: hidden;
+}
+
+.submissions-header {
+  background: #f8f9ff;
+  border-bottom: 1px solid #eef2f7;
+  padding: 18px 20px;
+}
+
+.submissions-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e3c72;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.submissions-title ion-icon {
+  font-size: 20px;
+}
+
+.submissions-content {
+  padding: 0;
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.loading-container ion-spinner {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+  --color: #1e3c72;
+}
+
+.loading-container p {
+  font-size: 16px;
+  color: #6c757d;
+  margin: 0;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.empty-state ion-icon {
+  font-size: 64px;
+  color: #c2c9d6;
+  margin-bottom: 20px;
+}
+
+.empty-state h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #212529;
+  margin: 0 0 10px 0;
+}
+
+.empty-state p {
+  font-size: 16px;
+  color: #6c757d;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Submissions Grid */
+.submissions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.submission-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: white;
+}
+
+.submission-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.submission-card-header {
+  background: #f8f9ff;
+  border-bottom: 1px solid #eef2f7;
+  padding: 20px;
+}
+
+.submission-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.submission-service-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e3c72;
+  margin: 0;
+  flex: 1;
+  margin-right: 15px;
+}
+
+.status-badge {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.submission-user-info {
+  font-size: 14px;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.submission-user-info ion-icon {
+  font-size: 16px;
+  color: #1e3c72;
+}
+
+.submission-card-content {
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e3c72;
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.form-data-section {
+  margin-bottom: 20px;
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.data-item {
+  display: flex;
+  flex-direction: column;
+  background: #f8f9ff;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.data-key {
+  font-size: 14px;
+  color: #6c757d;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.data-value {
+  font-size: 15px;
+  color: #212529;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.notes-section {
+  margin-bottom: 20px;
+}
+
+.notes-content {
+  background: #f8f9ff;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 15px;
+  color: #495057;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.action-buttons-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.action-buttons-section ion-button {
+  --border-radius: 8px;
+  text-transform: none;
+  font-weight: 500;
+}
+
+.add-note-section {
+  border-top: 1px solid #eef2f7;
+  padding-top: 20px;
+}
+
+.note-item {
+  --background: #f8f9ff;
+  --border-radius: 12px;
+  --padding-start: 15px;
+  --padding-end: 5px;
+  --inner-padding-end: 0;
+}
+
+.note-input {
+  --background: transparent;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+}
+
+/* Responsive Design */
+@media (min-width: 576px) {
+  .stats-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 25px 20px 15px;
+  }
+  
+  .stat-card ion-card-content {
+    padding: 25px 20px;
+  }
+  
+  .stat-number {
+    font-size: 28px;
+  }
+  
+  .filter-grid {
+    flex-direction: row;
+    gap: 20px;
+  }
+  
+  .filter-item {
+    flex: 1;
+  }
+  
+  .data-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .submission-header {
+    align-items: center;
+  }
+  
+  .submission-meta {
+    gap: 25px;
+  }
+  
+  .data-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .admin-content {
+    padding: 20px;
+  }
+  
+  .filter-card,
+  .submissions-card {
+    border-radius: 20px;
+  }
+  
+  .submissions-card {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .admin-content {
+    --background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  }
+  
+  .filter-card,
+  .submissions-card,
+  .stat-card {
+    background: #2d2d42;
+    border-color: #3d3d5a;
+  }
+  
+  .filter-card ion-card-header,
+  .submissions-header {
+    background: #3a3a5a;
+    border-color: #4a4a6a;
+  }
+  
+  .filter-item,
+  .note-item,
+  .data-item {
+    --background: #3a3a5a;
+  }
+  
+  .submission-service,
+  .filter-title,
+  .submissions-title,
+  .stat-number {
+    color: #ffffff;
+  }
+  
+  .submission-user,
+  .submission-date,
+  .data-key,
+  .stat-label {
+    color: #b0b0c0;
+  }
+  
+  .data-value,
+  .submission-notes p {
+    color: #e0e0f0;
+  }
+  
+  .empty-state h3 {
+    color: #ffffff;
+  }
+  
+  .empty-state p {
+    color: #b0b0c0;
+  }
+}

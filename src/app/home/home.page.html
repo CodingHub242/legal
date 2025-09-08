@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      Legal Services App
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -9,12 +9,24 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title size="large">Legal Services</ion-title>
     </ion-toolbar>
   </ion-header>
 
   <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <strong>Welcome to the Legal Services App</strong>
+    <p>Get started by selecting a service below:</p>
+    
+    <ion-button expand="block" (click)="navigateToServices()">
+      View Available Services
+    </ion-button>
+    
+    <ion-button expand="block" fill="outline" (click)="navigateToSettings()">
+      Settings
+    </ion-button>
+    
+    <ion-button expand="block" fill="outline" color="medium" (click)="navigateToLogin()">
+      Login
+    </ion-button>
   </div>
 </ion-content>

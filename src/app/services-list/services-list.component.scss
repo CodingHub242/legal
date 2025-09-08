@@ -1,0 +1,300 @@
+.services-list-content {
+  --background: #f8f9fa;
+}
+
+/* Hero Slider Styles */
+.hero-slider {
+  width: 100%;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+}
+
+.slider-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  animation: fade 1.5s;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.slide.active {
+  display: flex;
+}
+
+/* Background images for slides */
+.slide-1 {
+  background-image: linear-gradient(rgba(30, 60, 114, 0.7), rgba(30, 60, 114, 0.7)), url('../../assets/img/slide1.jpg');
+}
+
+.slide-2 {
+  background-image: linear-gradient(rgba(30, 60, 114, 0.7), rgba(30, 60, 114, 0.7)), url('../../assets/img/slide2.jpg');
+}
+
+.slide-3 {
+  background-image: linear-gradient(rgba(30, 60, 114, 0.7), rgba(30, 60, 114, 0.7)), url('../../assets/img/slide3.jpg');
+}
+
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
+
+.slide-content {
+  max-width: 600px;
+  color: white;
+}
+
+.slide-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color:white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.slide-description {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color:rgba(245, 245, 245, 0.712);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.cta-button {
+  --background: #fff;
+  --color: #1e3c72;
+  --background-activated: #f0f0f0;
+  --background-hover: #f0f0f0;
+  --border-radius: 30px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --padding-start: 24px;
+  --padding-end: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Slider Dots */
+.slider-dots {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+}
+
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 5px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.dot.active,
+.dot:hover {
+  background-color: #fff;
+}
+
+/* Services Section Styles */
+.services-section {
+  padding: 30px 20px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e3c72;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: #6c757d;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Services Grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* Service Card Styles */
+.service-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-content {
+  padding: 25px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-icon {
+  font-size: 2.5rem;
+  color: #1e3c72;
+  margin-bottom: 15px;
+  align-self: center;
+}
+
+.service-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e3c72;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.service-description {
+  font-size: 1rem;
+  color: #6c757d;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.service-category {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.service-category ion-chip {
+  --background: #e9ecef;
+  --color: #495057;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.service-button {
+  --color: #1e3c72;
+  --background-hover: rgba(30, 60, 114, 0.1);
+  --background-focused: rgba(30, 60, 114, 0.2);
+  font-weight: 600;
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.service-button ion-icon {
+  font-size: 1.2rem;
+}
+
+/* Floating Action Buttons */
+.fab-button {
+  --background: #1e3c72;
+  --color: white;
+  --background-activated: #2a5298;
+  --background-hover: #2a5298;
+}
+
+.fab-button-admin {
+  --background: #6c757d;
+  --color: white;
+  --background-activated: #5a6268;
+  --background-hover: #5a6268;
+}
+
+.fab-list-button {
+  --background: white;
+  --color: #1e3c72;
+  --background-activated: #e9ecef;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero-slider {
+    height: 250px;
+  }
+  
+  .slide-title {
+    font-size: 2rem;
+  }
+  
+  .slide-description {
+    font-size: 1rem;
+  }
+  
+  .services-section {
+    padding: 20px 15px;
+  }
+  
+  .section-title {
+    font-size: 1.7rem;
+  }
+  
+  .services-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-slider {
+    height: 220px;
+  }
+  
+  .slide-title {
+    font-size: 1.7rem;
+  }
+  
+  .slide-description {
+    font-size: 0.9rem;
+  }
+  
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .card-content {
+    padding: 20px;
+  }
+}
+
+.slide-title{
+  color:white;
+}

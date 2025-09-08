@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'legal-services-ionic-app',
+  appId: 'com.legalista.app',
+  appName: 'legalista',
   webDir: 'www'
 };
 

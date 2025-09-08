@@ -1,0 +1,132 @@
+.user-files-content {
+  --background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.user-files-header {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.user-files-title {
+  color: white;
+  font-weight: bold;
+}
+
+.user-files-container {
+  padding: 20px;
+}
+
+.user-files-card {
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.user-files-card-header {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.user-files-card-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+.user-files-card-subtitle {
+  font-size: 16px;
+  color: #666;
+}
+
+.user-files-item {
+  margin-bottom: 20px;
+}
+
+.user-files-label {
+  font-weight: bold;
+  color: #333;
+}
+
+.user-files-input {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.user-files-select {
+  max-width: 150px;
+}
+
+.user-files-list {
+  margin-top: 20px;
+}
+
+.user-file-item {
+  --border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.file-name {
+  font-weight: bold;
+  color: #333;
+}
+
+.file-details {
+  font-size: 14px;
+  color: #666;
+}
+
+.file-status {
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+.status-active {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-inactive {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.file-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.file-action-button {
+  --color: #667eea;
+}
+
+.file-action-button:disabled {
+  --color: #ccc;
+}
+
+.no-files-item {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.no-files-label {
+  font-style: italic;
+  color: #999;
+}
+
+.pagination-row {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.pagination-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pagination-button {
+  --border-radius: 25px;
+}

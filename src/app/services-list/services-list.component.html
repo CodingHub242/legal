@@ -1,0 +1,91 @@
+<ion-content class="services-list-content">
+  <!-- Hero Slider Section -->
+  <section class="hero-slider">
+    <div class="slider-container">
+      <div class="slide active slide-1">
+        <div class="slide-content">
+          <h1 class="slide-title">Legal Services Made Simple</h1>
+          <p class="slide-description">Access professional legal services with just a few clicks</p>
+          <!-- <ion-button class="cta-button" (click)="scrollToServices()">Get Started</ion-button> -->
+        </div>
+      </div>
+      <div class="slide slide-2">
+        <div class="slide-content">
+          <h1 class="slide-title">Professional Legal Assistance</h1>
+          <p class="slide-description">Expert legal professionals ready to help you</p>
+          <!-- <ion-button class="cta-button" (click)="scrollToServices()">Learn More</ion-button> -->
+        </div>
+      </div>
+      <div class="slide slide-3">
+        <div class="slide-content">
+          <h1 class="slide-title">Fast & Reliable Service</h1>
+          <p class="slide-description">Quick turnaround times for all your legal needs</p>
+          <!-- <ion-button class="cta-button" (click)="scrollToServices()">Get Started</ion-button> -->
+        </div>
+      </div>
+    </div>
+    <!-- Slider Dots -->
+    <div class="slider-dots">
+      <span class="dot active" (click)="currentSlide(1)"></span>
+      <span class="dot" (click)="currentSlide(2)"></span>
+      <span class="dot" (click)="currentSlide(3)"></span>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section" #servicesSection>
+    <div class="section-header">
+      <h2 class="section-title">Our Legal Services</h2>
+      <p class="section-subtitle">Choose from our wide range of professional legal services</p>
+    </div>
+    
+    <div class="services-grid">
+      <div class="service-card" *ngFor="let service of services" (click)="navigateToService(service.id)">
+        <div class="card-content">
+          <ion-icon class="service-icon" name="briefcase-outline"></ion-icon>
+          <h3 class="service-name">{{ service.name }}</h3>
+          <p class="service-description">{{ service.description }}</p>
+          <div class="service-category">
+            <ion-chip>
+              <ion-label>{{ service.category }}</ion-label>
+            </ion-chip>
+          </div>
+          <ion-button class="service-button" fill="clear" size="small">
+            Apply Now
+            <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Admin button to manage services -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" *ngIf="isAdmin()">
+    <ion-fab-button class="fab-button">
+      <ion-icon name="hammer-outline"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button class="fab-list-button" (click)="navigateToAdminServices()">
+        <ion-icon name="list"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button class="fab-list-button" (click)="navigateToSettings()">
+        <ion-icon name="settings"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+  
+  <!-- Regular user settings button -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" *ngIf="!isAdmin()">
+    <ion-fab-button class="fab-button-admin">
+      <ion-icon name="settings-outline"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button class="fab-list-button" (click)="navigateToSettings()">
+        <ion-icon name="settings"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button class="fab-list-button" (click)="navigateToUserFiles()">
+        <ion-icon name="document"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+</ion-content>

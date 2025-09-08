@@ -1,0 +1,238 @@
+.service-form-content {
+  --background: #f8f9fa;
+  padding: 15px;
+}
+
+.service-form-header {
+  --background: #1e3c72;
+  --color: white;
+}
+
+.service-form-title {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.service-header-item {
+  --background: white;
+  --border-width: 0 0 1px 0;
+  --border-color: #e9ecef;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+}
+
+.service-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e3c72;
+  margin: 0 0 10px 0;
+}
+
+.service-description {
+  font-size: 16px;
+  color: #6c757d;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.form-list {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.form-item {
+  --inner-padding-end: 15px;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --padding-top: 15px;
+  --padding-bottom: 15px;
+  --border-width: 0 0 1px 0;
+  --border-color: #e9ecef;
+  
+  &:last-child {
+    --border-width: 0;
+  }
+}
+
+.form-label {
+  font-size: 14px;
+  color: #6c757d;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  font-size: 16px;
+  color: #212529;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+}
+
+.form-textarea {
+  min-height: 100px;
+}
+
+.form-datetime {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.camera-field {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 10px 0;
+}
+
+.camera-button {
+  // --background: #1e3c72;
+  // --color: white;
+  // --border-radius: 8px;
+  // --padding-top: 16px;
+  // --padding-bottom: 16px;
+  // font-weight: 600;
+  // font-size: 16px;
+    --background: #ffffff;
+    --color: #625c5c;
+    --border-radius: 8px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    font-weight: 600;
+    font-size: 16px;
+    --border-color: #4d4d4d;
+    border: 1px dashed #000;
+    border-radius: 8px;
+}
+
+.captured-image {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 12px;
+  margin-top: 10px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.verification-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 10px 0;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.verification-button {
+  --background: #28a745;
+  --color: white;
+  --border-radius: 8px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.verification-button-disabled {
+  --background: #6c757d;
+  --color: white;
+}
+
+.verification-spinner {
+  --color: white;
+}
+
+.verification-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #28a745;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 10px;
+  background: #d4edda;
+  border-radius: 8px;
+  border: 1px solid #c3e6cb;
+}
+
+.submit-button {
+  --background: #1e3c72;
+  --color: white;
+  --border-radius: 8px;
+  --padding-top: 18px;
+  --padding-bottom: 18px;
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+.cancel-button {
+  --background: transparent;
+  --color: #6c757d;
+  --border-color: #6c757d;
+  --border-radius: 8px;
+  --padding-top: 18px;
+  --padding-bottom: 18px;
+  font-weight: 600;
+  font-size: 16px;
+  width: 100%;
+}
+
+/* Responsive design */
+@media (max-width: 576px) {
+  .service-form-content {
+    padding: 10px;
+  }
+  
+  .service-header-item {
+    padding: 15px;
+  }
+  
+  .service-name {
+    font-size: 22px;
+  }
+  
+  .service-description {
+    font-size: 15px;
+  }
+  
+  .form-item {
+    --padding-start: 15px;
+    --padding-end: 15px;
+  }
+  
+  .form-label {
+    font-size: 13px;
+  }
+  
+  .form-input,
+  .form-textarea,
+  .form-select,
+  .form-datetime {
+    font-size: 15px;
+    padding: 10px;
+  }
+  
+  .camera-button,
+  .verification-button,
+  .submit-button,
+  .cancel-button {
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    font-size: 15px;
+  }
+}

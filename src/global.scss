@@ -35,3 +35,44 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/**
+ * Global Styles for Legal Services App
+ * -----------------------------------------------------
+ */
+
+:root {
+  --legal-primary: #1e3c72;
+  --legal-primary-dark: #2a5298;
+  --legal-secondary: #f8f9fa;
+  --legal-accent: #e9ecef;
+  --legal-text: #212529;
+  --legal-text-secondary: #6c757d;
+  --legal-border: #dee2e6;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--legal-text);
+}
+
+p {
+  color: var(--legal-text);
+  line-height: 1.6;
+}
+
+.ion-padding {
+  padding: 20px;
+}
+
+@media (max-width: 576px) {
+  .ion-padding {
+    padding: 15px;
+  }
+}

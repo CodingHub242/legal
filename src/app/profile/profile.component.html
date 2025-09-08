@@ -1,0 +1,124 @@
+<ion-header class="profile-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/services"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="profile-title">My Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onLogout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="profile-content">
+  <!-- User Profile Section -->
+  <div class="profile-section">
+    <div class="profile-header-section">
+      <ion-avatar class="profile-avatar">
+        <img src="https://ionicframework.com/docs/img/demos/avatar.svg" alt="Profile Picture">
+      </ion-avatar>
+      <div class="profile-info">
+        <h1 class="profile-name">{{ currentUser?.name || 'User' }}</h1>
+        <p class="profile-email">{{ currentUser?.email || 'user@example.com' }}</p>
+        <ion-chip color="primary" class="profile-role">
+          <ion-label>{{ currentUser?.role || 'User' }}</ion-label>
+        </ion-chip>
+      </div>
+    </div>
+    
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <div class="stat-info">
+          <span class="stat-number">{{ userSubmissions.length }}</span>
+          <span class="stat-label">Submissions</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <ion-icon name="time-outline"></ion-icon>
+        <div class="stat-info">
+          <span class="stat-number">{{ getPendingCount() }}</span>
+          <span class="stat-label">Pending</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <div class="stat-info">
+          <span class="stat-number">{{ getCompletedCount() }}</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Form Submissions Section -->
+  <div class="submissions-section">
+    <div class="section-header">
+      <h2>My Form Submissions</h2>
+      <ion-button fill="clear" (click)="loadUserSubmissions()">
+        <ion-icon name="refresh"></ion-icon>
+        Refresh
+      </ion-button>
+    </div>
+    
+    <div class="submissions-container">
+      <!-- Loading State -->
+      <ion-card class="loading-card" *ngIf="userSubmissions.length === 0 && !initialLoadComplete">
+        <ion-card-content>
+          <ion-spinner></ion-spinner>
+          <p>Loading your submissions...</p>
+        </ion-card-content>
+      </ion-card>
+      
+      <!-- Empty State -->
+      <ion-card class="empty-card" *ngIf="userSubmissions.length === 0 && initialLoadComplete">
+        <ion-card-content class="empty-state">
+          <ion-icon name="document-outline"></ion-icon>
+          <h3>No Submissions Yet</h3>
+          <p>You haven't submitted any forms yet. Start by exploring our services!</p>
+          <ion-button (click)="navigateToServices()">Explore Services</ion-button>
+        </ion-card-content>
+      </ion-card>
+      
+      <!-- Submissions List -->
+      <ion-card class="submission-card" *ngFor="let submission of userSubmissions">
+        <ion-card-content>
+          <div class="submission-header">
+            <div class="submission-title">
+              <h3>{{ submission.serviceName }}</h3>
+              <ion-badge [color]="getStatusColor(submission.status)" class="status-badge">
+                {{ getStatusText(submission.status) }}
+              </ion-badge>
+            </div>
+            <p class="submission-date">
+              <ion-icon name="calendar-outline"></ion-icon>
+              {{ submission.submittedAt | date:'medium' }}
+            </p>
+          </div>
+          
+          <div class="submission-details" *ngIf="submission.formData">
+            <h4>Form Details:</h4>
+            <div class="form-data-grid">
+              <div class="form-field" *ngFor="let field of getFormDataFields(submission.formData) | slice:0:3">
+                <span class="field-label">{{ field.key }}:</span>
+                <span class="field-value">{{ field.value }}</span>
+              </div>
+              <div class="form-field" *ngIf="getFormDataFields(submission.formData).length > 3">
+                <span class="field-label">...</span>
+                <span class="field-value">+{{ getFormDataFields(submission.formData).length - 3 }} more</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="submission-footer" *ngIf="submission.notes">
+            <p class="notes-label">Notes:</p>
+            <p class="notes-content">{{ submission.notes }}</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

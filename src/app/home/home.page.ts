@@ -1,13 +1,32 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { IonicModule } from '@ionic/angular';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  standalone: false,
+  standalone: true,
+  imports: [IonicModule]
 })
-export class HomePage {
+export class HomePage implements OnInit {
 
-  constructor() {}
+  constructor(private router: Router) {}
 
+  ngOnInit() {
+    // Redirect to landing page
+    this.router.navigate(['/landing']);
+  }
+
+  navigateToServices() {
+    this.router.navigate(['/services']);
+  }
+
+  navigateToSettings() {
+    this.router.navigate(['/settings']);
+  }
+  
+  navigateToLogin() {
+    this.router.navigate(['/login']);
+  }
 }

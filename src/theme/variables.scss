@@ -1,2 +1,95 @@
 // For information on how to create your own theme, please see:
 // http://ionicframework.com/docs/theming/
+
+// Legal Services App Theme
+// -----------------------------------------------------
+
+// Named Color Variables
+// --------------------------------------------------
+:root {
+  /** primary **/
+  --ion-color-primary: #1e3c72;
+  --ion-color-primary-rgb: 30,60,114;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255,255,255;
+  --ion-color-primary-shade: #1a3564;
+  --ion-color-primary-tint: #355080;
+
+  /** secondary **/
+  --ion-color-secondary: #f8f9fa;
+  --ion-color-secondary-rgb: 248,249,250;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0,0,0;
+  --ion-color-secondary-shade: #dadbdc;
+  --ion-color-secondary-tint: #f9fafb;
+
+  /** tertiary **/
+  --ion-color-tertiary: #6c757d;
+  --ion-color-tertiary-rgb: 108,117,125;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255,255,255;
+  --ion-color-tertiary-shade: #5f676e;
+  --ion-color-tertiary-tint: #7a8289;
+
+  /** success **/
+  --ion-color-success: #28a745;
+  --ion-color-success-rgb: 40,167,69;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255,255,255;
+  --ion-color-success-shade: #23923d;
+  --ion-color-success-tint: #3db857;
+
+  /** warning **/
+  --ion-color-warning: #ffc107;
+  --ion-color-warning-rgb: 255,193,7;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0,0,0;
+  --ion-color-warning-shade: #e0aa06;
+  --ion-color-warning-tint: #ffca21;
+
+  /** danger **/
+  --ion-color-danger: #dc3545;
+  --ion-color-danger-rgb: 220,53,69;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255,255,255;
+  --ion-color-danger-shade: #c22f3d;
+  --ion-color-danger-tint: #e04957;
+
+  /** dark **/
+  --ion-color-dark: #212529;
+  --ion-color-dark-rgb: 33,37,41;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255,255,255;
+  --ion-color-dark-shade: #1d2124;
+  --ion-color-dark-tint: #373b3e;
+
+  /** medium **/
+  --ion-color-medium: #6c757d;
+  --ion-color-medium-rgb: 108,117,125;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255,255,255;
+  --ion-color-medium-shade: #5f676e;
+  --ion-color-medium-tint: #7a8289;
+
+  /** light **/
+  --ion-color-light: #f8f9fa;
+  --ion-color-light-rgb: 248,249,250;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0,0,0;
+  --ion-color-light-shade: #dadbdc;
+  --ion-color-light-tint: #f9fafb;
+}
+
+// iOS Variables
+// --------------------------------------------------
+:root {
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255,255,255;
+
+  --ion-text-color: #212529;
+  --ion-text-color-rgb: 33,37,41;
+
+  --ion-border-color: #dee2e6;
+
+  --ion-font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}

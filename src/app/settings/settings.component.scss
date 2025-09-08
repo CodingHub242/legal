@@ -1,0 +1,109 @@
+.settings-content {
+  --background: #f8f9fa;
+  padding: 15px;
+}
+ion-list{
+  margin-top:5%;
+}
+.settings-header {
+  --background: #1e3c72;
+  --color: white;
+}
+
+.settings-title {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.settings-list {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.settings-item {
+  --inner-padding-end: 15px;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --padding-top: 15px;
+  --padding-bottom: 15px;
+  --border-width: 0 0 1px 0;
+  --border-color: #e9ecef;
+  
+  &:last-child {
+    --border-width: 0;
+  }
+}
+
+.settings-label {
+  font-size: 16px;
+  color: #212529;
+  font-weight: 500;
+}
+
+.settings-note {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.settings-avatar {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  
+  img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.settings-button {
+  --background: #1e3c72;
+  --color: white;
+  --border-radius: 8px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.settings-select {
+  max-width: 120px;
+  
+  .select-icon {
+    color: #1e3c72;
+  }
+}
+
+.settings-danger {
+  color: #dc3545;
+  font-weight: 500;
+}
+
+/* Responsive design */
+@media (max-width: 576px) {
+  .settings-content {
+    padding: 10px;
+  }
+  
+  .settings-item {
+    --padding-start: 15px;
+    --padding-end: 15px;
+  }
+  
+  .settings-label {
+    font-size: 15px;
+  }
+  
+  .settings-note {
+    font-size: 13px;
+  }
+  
+  .settings-avatar {
+    width: 40px;
+    height: 40px;
+  }
+}

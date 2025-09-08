@@ -1,0 +1,141 @@
+.admin-login-content {
+  --background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  padding: 0;
+  margin: auto;
+}
+
+.admin-login-card {
+  width: 100%;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  box-shadow: 0 10px 30px rgba(30, 60, 114, 0.15);
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background: white;
+}
+
+.admin-login-card-header {
+  background: linear-gradient(135deg, #1111118f 0%, #1f1e1ea4 100%),url('../../assets/bg.png');// #317e8b;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+    background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: bottom;
+}
+
+.admin-login-card-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.5px;
+  color:white;
+}
+
+.admin-login-card-subtitle {
+  font-size: 16px;
+  opacity: 0.9;
+  margin: 0;
+  font-weight: 400;
+  color:white;
+}
+
+.admin-login-card-content {
+  padding: 30px 20px;
+}
+
+.admin-login-item {
+  --background: #f8f9fa;
+  --border-radius: 8px;
+  --padding-start: 15px;
+  --padding-end: 15px;
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #e9ecef;
+}
+
+.admin-login-label {
+  font-size: 14px;
+  color: #6c757d;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.admin-login-input {
+  font-size: 16px;
+  color: #212529;
+}
+
+.admin-login-button {
+  --background: #317e8b;
+  --color: white;
+  --border-radius: 8px;
+  --padding-top: 18px;
+  --padding-bottom: 18px;
+  font-weight: 600;
+  font-size: 16px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.back-button {
+  --background: transparent;
+  --color: #317e8b;
+  --border-color: #317e8b;
+  --border-radius: 8px;
+  --padding-top: 18px;
+  --padding-bottom: 18px;
+  font-weight: 600;
+  font-size: 16px;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.error-message {
+  color: var(--ion-color-danger);
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+  padding: 10px;
+  background: #fff5f5;
+  border-radius: 8px;
+  border: 1px solid #fed7d7;
+}
+
+/* Responsive design */
+@media (max-width: 576px) {
+  .login-container {
+   padding: 0;
+  }
+  
+  .admin-login-card-header {
+    padding: 25px 15px;
+  }
+  
+  .admin-login-card-title {
+    font-size: 24px;
+  }
+  
+  .admin-login-card-subtitle {
+    font-size: 14px;
+  }
+  
+  .admin-login-card-content {
+    padding: 25px 15px;
+  }
+}

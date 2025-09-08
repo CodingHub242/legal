@@ -1,0 +1,108 @@
+<ion-content class="admin-files-content">
+  <ion-header class="admin-files-header">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/admin-services"></ion-back-button>
+      </ion-buttons>
+      <ion-title class="admin-files-title">File Management</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  
+  <div class="admin-files-container">
+    <ion-card class="admin-files-card">
+      <ion-card-header class="admin-files-card-header">
+        <ion-card-title class="admin-files-card-title">Manage Files</ion-card-title>
+        <ion-card-subtitle class="admin-files-card-subtitle">Upload, edit, and manage user files</ion-card-subtitle>
+      </ion-card-header>
+      
+      <ion-card-content class="admin-files-card-content">
+        <!-- Search and Filter -->
+        <ion-item class="admin-files-item">
+          <ion-input 
+            class="admin-files-input" 
+            [(ngModel)]="searchTerm" 
+            placeholder="Search files..." 
+            (ionInput)="searchFiles()">
+            <ion-icon name="search" slot="start"></ion-icon>
+          </ion-input>
+        </ion-item>
+        
+        <!-- Status Filter -->
+        <ion-item class="admin-files-item">
+          <ion-label class="admin-files-label">Filter by Status</ion-label>
+          <ion-select class="admin-files-select" [(ngModel)]="statusFilter" (ionChange)="filterFiles()">
+            <ion-select-option value="">All</ion-select-option>
+            <ion-select-option value="active">Active</ion-select-option>
+            <ion-select-option value="inactive">Inactive</ion-select-option>
+            <ion-select-option value="deleted">Deleted</ion-select-option>
+          </ion-select>
+        </ion-item>
+        
+        <!-- File Upload -->
+        <ion-item class="admin-files-item">
+          <ion-label class="admin-files-label">Upload New File</ion-label>
+          <input type="file" (change)="onFileSelected($event)" #fileInput style="display: none;">
+          <ion-button class="admin-files-button" (click)="fileInput.click()" [disabled]="isUploading">
+            {{ isUploading ? 'Uploading...' : 'Choose File' }}
+          </ion-button>
+        </ion-item>
+        
+        <!-- Upload Notes -->
+        <ion-item class="admin-files-item">
+          <ion-label class="admin-files-label" position="stacked">Upload Notes</ion-label>
+          <ion-textarea class="admin-files-textarea" [(ngModel)]="uploadNotes" placeholder="Add notes about this file"></ion-textarea>
+        </ion-item>
+        
+        <!-- Upload Status -->
+        <ion-item *ngIf="uploadMessage" lines="none" class="admin-files-item">
+          <ion-text [color]="uploadMessage.includes('successfully') ? 'success' : 'danger'">{{ uploadMessage }}</ion-text>
+        </ion-item>
+        
+        <!-- Files List -->
+        <ion-list class="admin-files-list">
+          <ion-item class="admin-file-item" *ngFor="let file of filteredFiles">
+            <ion-label>
+              <h2 class="file-name">{{ file.original_name }}</h2>
+              <p class="file-details">Size: {{ formatFileSize(file.size) }} | Uploaded: {{ file.created_at | date:'short' }}</p>
+              <p class="file-status" [ngClass]="'status-' + file.status">{{ file.status | titlecase }}</p>
+            </ion-label>
+            <div class="file-actions">
+              <ion-button class="file-action-button" fill="clear" (click)="downloadFile(file)">
+                <ion-icon name="download"></ion-icon>
+              </ion-button>
+              <ion-button class="file-action-button" fill="clear" (click)="editFile(file)">
+                <ion-icon name="create"></ion-icon>
+              </ion-button>
+              <ion-button class="file-action-button-danger" fill="clear" (click)="deleteFile(file)">
+                <ion-icon name="trash"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-item>
+        </ion-list>
+        
+        <!-- Pagination -->
+        <ion-row class="pagination-row" *ngIf="files.length > 0">
+          <ion-col size="6">
+            <ion-button 
+              class="pagination-button" 
+              fill="outline" 
+              (click)="loadPreviousPage()" 
+              [disabled]="currentPage === 1">
+              Previous
+            </ion-button>
+          </ion-col>
+          <ion-col size="6" class="pagination-info">
+            <span>Page {{ currentPage }} of {{ totalPages }}</span>
+            <ion-button 
+              class="pagination-button" 
+              fill="outline" 
+              (click)="loadNextPage()" 
+              [disabled]="currentPage === totalPages">
+              Next
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

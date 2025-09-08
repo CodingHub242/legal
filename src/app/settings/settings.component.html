@@ -1,0 +1,109 @@
+<ion-header class="settings-header">
+  <ion-toolbar>
+     <ion-buttons slot="start">
+      <ion-back-button defaultHref="/services"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header> 
+
+<ion-content class="settings-content">
+ 
+  <ion-list class="settings-list">
+            <p style="padding: 10px;text-align: center;"><span style="color:#000;font-family: 'Montserrat', sans-serif;font-weight: 600;">{{currentUser?.name}}</span> <span style="text-transform: lowercase;font-family: 'Montserrat', sans-serif;margin-left: 15px;color:rgba(169, 169, 169, 0.932);font-size: 13px;">   &#64;{{currentUser?.name}}</span></p>
+    <p style="padding: 10px;text-align: center;justify-content: center;display: flex;background: linear-gradient(45deg, #212529, #197387);
+    border-radius: 5px;"><span>
+          <ion-avatar (click)="profilePicInput.click()" style="border: 10px solid rgba(0,0,0,.2);width: 100px;height: 100px;position: relative;top: -26px;z-index: 89999;">
+        
+  
+                <img alt="#" [src]="profilePicture || 'https://ionicframework.com/docs/img/demos/avatar.svg'"/>
+              
+  
+                <!-- <label *ngIf="profselectedg==true">
+                  <ion-icon (click)="acceptImgg()" style="font-size: 18px;
+                  background: white;
+                  border: 1px solid #8080808f;
+                  padding: 5px;
+                  color:green;
+                  border-radius: 100%;
+                  position: absolute;
+                  left: 12%;
+                  top: 102%;" name="checkmark-outline"></ion-icon>
+  
+                  <ion-icon (click)="declineImgg()" style="font-size: 18px;
+                  background: white;
+                  border: 1px solid #8080808f;
+                  padding: 5px;
+                  color:maroon;
+                  border-radius: 100%;
+                  position: absolute;
+                  left: 70%;
+                  z-index: 40;
+                  top: 102%;" name="close-outline"></ion-icon>
+                </label> -->
+           <input type="file" accept="image/*" (change)="onProfilePictureSelected($event)" #profilePicInput style="display: none;">
+          </ion-avatar></span>
+          <span style="position: absolute;top: 160px;opacity: 0.4;color:whitesmoke;text-transform: lowercase;">#{{currentUser?.name}}</span>
+        </p>
+
+
+
+    <!-- Profile Picture -->
+    <!-- <ion-item class="settings-item">
+      <ion-label class="settings-label">Profile Picture</ion-label>
+      <input type="file" accept="image/*" (change)="onProfilePictureSelected($event)" #profilePicInput style="display: none;">
+      <ion-avatar class="settings-avatar" (click)="profilePicInput.click()">
+        <img [src]="profilePicture || 'https://ionicframework.com/docs/img/demos/avatar.svg'" alt="Profile Picture">
+      </ion-avatar>
+    </ion-item> -->
+    
+    <!-- Document Upload -->
+    <ion-item class="settings-item">
+      <ion-label class="settings-label">Upload Documents</ion-label>
+      <input type="file" (change)="onFileSelected($event)" #fileInput style="display: none;">
+      <ion-button class="settings-button" (click)="fileInput.click()" [disabled]="isUploading">
+        {{ isUploading ? 'Uploading...' : 'Choose File' }}
+      </ion-button>
+    </ion-item>
+    
+    <!-- Upload Notes -->
+    <ion-item class="settings-item">
+      <ion-label class="settings-label" position="stacked">Upload Notes</ion-label>
+      <ion-textarea class="settings-textarea" [(ngModel)]="uploadNotes" placeholder="Add notes about this document"></ion-textarea>
+    </ion-item>
+    
+    <!-- Upload Status -->
+    <ion-item *ngIf="uploadMessage" lines="none" class="settings-item">
+      <ion-text [color]="uploadMessage.includes('successfully') ? 'success' : 'danger'">{{ uploadMessage }}</ion-text>
+    </ion-item>
+    
+    <!-- Theme Selection -->
+    <ion-item class="settings-item">
+      <ion-label class="settings-label">Theme</ion-label>
+      <ion-select class="settings-select" [(ngModel)]="selectedTheme" (ionChange)="changeTheme($event.target.value)">
+        <ion-select-option value="light">Light</ion-select-option>
+        <ion-select-option value="dark">Dark</ion-select-option>
+      </ion-select>
+    </ion-item>
+    
+    <!-- Profile -->
+    <ion-item class="settings-item" (click)="router.navigate(['/profile'])" detail="true">
+      <ion-label class="settings-label">Profile</ion-label>
+    </ion-item>
+    
+    <!-- App Version -->
+    <ion-item class="settings-item" (click)="viewVersion()" detail="true">
+      <ion-label class="settings-label">App Version</ion-label>
+      <ion-note class="settings-note" slot="end">{{ appVersion }}</ion-note>
+    </ion-item>
+    
+    <!-- Logout -->
+    <ion-item class="settings-item" (click)="logout()" detail="true">
+      <ion-label class="settings-danger">Logout</ion-label>
+    </ion-item>
+    
+    <!-- FAQs -->
+    <ion-item class="settings-item" (click)="viewFAQs()" detail="true">
+      <ion-label class="settings-label">FAQs</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,88 @@
+<!-- <ion-header translucent="true">
+  <ion-toolbar>
+    <ion-title>Legal Services Ghana</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="navigateToLogin()">Login</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-content fullscreen="true" class="landing-content">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Professional Legal Services at Your Fingertips</h1>
+      <p class="hero-description">
+        Access qualified legal professionals and services anytime, anywhere in Ghana.
+        Get the legal help you need with our streamlined platform.
+      </p>
+      <div class="hero-buttons">
+        <ion-button expand="block" class="primary-button" (click)="navigateToServices()">
+          Get Started
+        </ion-button>
+        <ion-button expand="block" fill="outline" class="secondary-button" (click)="navigateToRegister()">
+          Create Account
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="section features-section">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-description">Professional legal assistance tailored to your needs</p>
+    
+    <ion-grid class="features-grid">
+      <ion-row>
+        <ion-col *ngFor="let feature of features" size="12" size-md="4">
+          <div class="feature-card">
+            <ion-icon [name]="feature.icon" class="feature-icon"></ion-icon>
+            <h3 class="feature-title">{{ feature.title }}</h3>
+            <p class="feature-description">{{ feature.description }}</p>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Testimonials Section -->
+  <div class="section testimonials-section">
+    <h2 class="section-title">Client Testimonials</h2>
+    <p class="section-description">What our clients say about our services</p>
+    
+    <ion-grid class="testimonials-grid">
+      <ion-row>
+        <ion-col size="12" size-md="6" *ngFor="let testimonial of testimonials">
+          <div class="testimonial-card">
+            <p class="testimonial-text">"{{ testimonial.text }}"</p>
+            <div class="testimonial-author">
+              <h4 class="author-name">{{ testimonial.name }}</h4>
+              <p class="author-role">{{ testimonial.role }}</p>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Call to Action Section -->
+  <div class="section cta-section">
+    <div class="cta-content">
+      <h2 class="cta-title">Need Legal Assistance?</h2>
+      <p class="cta-description">
+        Connect with our network of qualified legal professionals today.
+      </p>
+      <ion-button expand="block" class="cta-button" (click)="navigateToServices()">
+        Browse Services
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <div class="footer-content">
+      <p class="footer-text">© 2025 Legal Services Ghana. All rights reserved.</p>
+    </div>
+  </ion-toolbar>
+</ion-footer>

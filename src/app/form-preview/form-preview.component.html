@@ -1,0 +1,48 @@
+<ion-header class="form-preview-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/services"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="form-preview-title">Form Preview</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-preview-content">
+  <ion-card class="form-card">
+    <ion-card-header class="form-card-header">
+      <ion-card-title class="form-card-title">{{ service?.name }}</ion-card-title>
+      <ion-card-subtitle class="form-card-subtitle">{{ service?.description }}</ion-card-subtitle>
+    </ion-card-header>
+    
+    <ion-card-content class="form-card-content">
+      <ion-list class="form-list">
+        <ion-item class="form-item" *ngFor="let field of service?.formFields">
+          <ion-label class="form-label">
+            <h3>{{ field.label }}</h3>
+            <p>{{ formData[field.name] }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+  
+  <ion-button class="action-button" expand="block" (click)="exportAsSVG()" [disabled]="isLoadingExport">
+    <ion-spinner *ngIf="isLoadingExport" name="crescent" slot="start"></ion-spinner>
+    <span *ngIf="!isLoadingExport">Export as SVG</span>
+    <span *ngIf="isLoadingExport">Exporting...</span>
+  </ion-button>
+  
+  <ion-button class="action-button" expand="block" (click)="onSubmit()" [disabled]="isLoadingSubmit">
+    <ion-spinner *ngIf="isLoadingSubmit" name="crescent" slot="start"></ion-spinner>
+    <span *ngIf="!isLoadingSubmit">Submit Form</span>
+    <span *ngIf="isLoadingSubmit">Submitting...</span>
+  </ion-button>
+  
+  <ion-button class="action-button-outline" expand="block" (click)="onEdit()">
+    Edit Form
+  </ion-button>
+  
+  <ion-button class="action-button-medium" expand="block" (click)="onCancel()">
+    Cancel
+  </ion-button>
+</ion-content>

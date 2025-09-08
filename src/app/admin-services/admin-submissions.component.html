@@ -1,0 +1,189 @@
+<ion-header class="admin-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin-services"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="admin-title">Client Submissions</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadSubmissions()">
+        <ion-icon name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="admin-content">
+  <!-- Dashboard Stats -->
+  <div class="stats-container">
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-content">
+          <ion-icon name="document-text-outline" class="stat-icon primary"></ion-icon>
+          <div class="stat-info">
+            <span class="stat-number">{{ submissions.length }}</span>
+            <span class="stat-label">Total Submissions</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-content">
+          <ion-icon name="time-outline" class="stat-icon warning"></ion-icon>
+          <div class="stat-info">
+            <span class="stat-number">{{ getPendingCount() }}</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-content">
+          <ion-icon name="checkmark-circle-outline" class="stat-icon success"></ion-icon>
+          <div class="stat-info">
+            <span class="stat-number">{{ getCompletedCount() }}</span>
+            <span class="stat-label">Completed</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+  
+  <!-- Filters Section -->
+  <ion-card class="filter-card">
+    <ion-card-header>
+      <ion-card-title class="filter-title">
+        <ion-icon name="filter-outline"></ion-icon>
+        Filter Submissions
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="filter-grid">
+        <ion-item class="filter-item">
+          <ion-input 
+            [(ngModel)]="searchTerm" 
+            (ionInput)="applyFilters()" 
+            placeholder="Search by service or user"
+            clearInput="true"
+            class="search-input">
+            <ion-icon name="search-outline" slot="start"></ion-icon>
+          </ion-input>
+        </ion-item>
+        
+        <ion-item class="filter-item">
+          <ion-select [(ngModel)]="statusFilter" (ionChange)="applyFilters()" interface="popover" placeholder="Select Status">
+            <ion-select-option value="all">All Statuses</ion-select-option>
+            <ion-select-option value="submitted">Submitted</ion-select-option>
+            <ion-select-option value="in_review">In Review</ion-select-option>
+            <ion-select-option value="approved">Approved</ion-select-option>
+            <ion-select-option value="rejected">Rejected</ion-select-option>
+            <ion-select-option value="completed">Completed</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+    </ion-card-content>
+  </ion-card>
+  
+  <!-- Submissions List -->
+  <ion-card class="submissions-card">
+    <ion-card-header class="submissions-header">
+      <ion-card-title class="submissions-title">
+        <ion-icon name="list-outline"></ion-icon>
+        Submissions ({{ filteredSubmissions.length }})
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="submissions-content">
+      <!-- Loading State -->
+      <div class="loading-container" *ngIf="submissions.length === 0 && !initialLoadComplete">
+        <ion-spinner></ion-spinner>
+        <p>Loading submissions...</p>
+      </div>
+      
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="filteredSubmissions.length === 0 && initialLoadComplete">
+        <ion-icon name="document-outline"></ion-icon>
+        <h3>No Submissions Found</h3>
+        <p>There are no form submissions matching your current filters.</p>
+      </div>
+      
+      <!-- Submissions Grid -->
+      <div class="submissions-grid" *ngIf="filteredSubmissions.length > 0">
+        <ion-card class="submission-card" *ngFor="let submission of filteredSubmissions">
+          <ion-card-header class="submission-card-header">
+            <div class="submission-header-content">
+              <ion-card-title class="submission-service-title">
+                {{ submission.serviceName }}
+              </ion-card-title>
+              <ion-badge [color]="getStatusColor(submission.status)" class="status-badge">
+                {{ getStatusText(submission.status) }}
+              </ion-badge>
+            </div>
+            <ion-card-subtitle class="submission-user-info">
+              <ion-icon name="person-outline"></ion-icon>
+              {{ submission.userName }} •
+              <ion-icon name="calendar-outline"></ion-icon>
+              {{ submission.submittedAt | date:'medium' }}
+            </ion-card-subtitle>
+          </ion-card-header>
+          
+          <ion-card-content class="submission-card-content">
+            <!-- Form Data Section -->
+            <div class="form-data-section" *ngIf="submission.formData && getFormDataKeys(submission.formData).length > 0">
+              <h3 class="section-title">Form Data</h3>
+              <div class="data-grid">
+                <div class="data-item" *ngFor="let key of getFormDataKeys(submission.formData)">
+                  <span class="data-key">{{ key }}:</span>
+                  <span class="data-value">{{ submission.formData[key] }}</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Notes Section -->
+            <div class="notes-section" *ngIf="submission.notes">
+              <h3 class="section-title">Notes</h3>
+              <p class="notes-content">{{ submission.notes }}</p>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons-section">
+              <ion-button size="small" (click)="updateStatus(submission.id!, 'in_review')"
+                          [disabled]="submission.status === 'in_review' || submission.status === 'approved' || submission.status === 'rejected'">
+                <ion-icon name="eye-outline"></ion-icon>
+                Review
+              </ion-button>
+              <ion-button size="small" color="success" (click)="updateStatus(submission.id!, 'approved')"
+                          [disabled]="submission.status === 'approved'">
+                <ion-icon name="checkmark-outline"></ion-icon>
+                Approve
+              </ion-button>
+              <ion-button size="small" color="danger" (click)="updateStatus(submission.id!, 'rejected')"
+                          [disabled]="submission.status === 'rejected'">
+                <ion-icon name="close-outline"></ion-icon>
+                Reject
+              </ion-button>
+            </div>
+            
+            <!-- Add Note Section -->
+            <div class="add-note-section">
+              <ion-item class="note-item">
+                <ion-input
+                  #noteInput
+                  placeholder="Add note..."
+                  (keyup.enter)="addNote(submission.id!, (noteInput.value || '') + ''); noteInput.value = ''"
+                  class="note-input">
+                </ion-input>
+                <ion-button slot="end" (click)="addNote(submission.id!, (noteInput.value || '') + ''); noteInput.value = ''"
+                            fill="clear" color="primary" size="small">
+                  <ion-icon name="send-outline"></ion-icon>
+                </ion-button>
+              </ion-item>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

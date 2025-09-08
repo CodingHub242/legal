@@ -1,0 +1,147 @@
+.form-preview-content {
+  --background: #f8f9fa;
+  padding: 15px;
+}
+
+.form-preview-header {
+  --background: #1e3c72;
+  --color: white;
+}
+
+.form-preview-title {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.form-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.form-card-header {
+  background: #1e3c72;
+  color: white;
+  padding: 20px;
+}
+
+.form-card-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 5px 0;
+  color:whitesmoke;
+}
+
+.form-card-subtitle {
+  font-size: 16px;
+  opacity: 0.9;
+  margin: 0;
+  color:rgba(245, 245, 245, 0.863);
+}
+
+.form-card-content {
+  padding: 0;
+}
+
+.form-list {
+  padding: 0;
+}
+
+.form-item {
+  --inner-padding-end: 15px;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --padding-top: 15px;
+  --padding-bottom: 15px;
+  --border-width: 0 0 1px 0;
+  --border-color: #e9ecef;
+  
+  &:last-child {
+    --border-width: 0;
+  }
+}
+
+.form-label {
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e3c72;
+    margin: 0 0 5px 0;
+  }
+  
+  p {
+    font-size: 15px;
+    color: #495057;
+    margin: 0;
+    word-break: break-word;
+  }
+}
+
+/* Action Buttons */
+.action-button {
+  --background: #1e3c72;
+  --color: white;
+  --border-radius: 8px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.action-button-outline {
+  --background: transparent;
+  --color: #1e3c72;
+  --border-color: #1e3c72;
+  --border-radius: 8px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.action-button-medium {
+  --background: transparent;
+  --color: #6c757d;
+  --border-color: #6c757d;
+  --border-radius: 8px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* Responsive design */
+@media (max-width: 576px) {
+  .form-preview-content {
+    padding: 10px;
+  }
+  
+  .form-card-header {
+    padding: 15px;
+  }
+  
+  .form-card-title {
+    font-size: 20px;
+  }
+  
+  .form-card-subtitle {
+    font-size: 14px;
+  }
+  
+  .form-item {
+    --padding-start: 15px;
+    --padding-end: 15px;
+  }
+  
+  .form-label {
+    h3 {
+      font-size: 15px;
+    }
+    
+    p {
+      font-size: 14px;
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Welcome, {{currentUser.name}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="admin-dashboard-content">
+  <div class="dashboard-grid">
+    <!-- Total Services Card -->
+    <ion-card class="dashboard-card" (click)="navigateToServices()">
+      <ion-card-content class="dashboard-card-content">
+        <div class="card-icon">
+          <ion-icon name="briefcase-outline" class="service-icon"></ion-icon>
+        </div>
+        <div class="card-info">
+          <div class="card-number">{{ totalServices }}</div>
+          <div class="card-label">Total Services</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Total Submissions Card -->
+    <ion-card class="dashboard-card" (click)="navigateToSubmissions()">
+      <ion-card-content class="dashboard-card-content">
+        <div class="card-icon">
+          <ion-icon name="document-text-outline" class="submission-icon"></ion-icon>
+        </div>
+        <div class="card-info">
+          <div class="card-number">{{ totalSubmissions }}</div>
+          <div class="card-label">Total Submissions</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Total Files Card -->
+    <ion-card class="dashboard-card" (click)="navigateToFiles()">
+      <ion-card-content class="dashboard-card-content">
+        <div class="card-icon">
+          <ion-icon name="folder-outline" class="file-icon"></ion-icon>
+        </div>
+        <div class="card-info">
+          <div class="card-number">{{ totalFiles }}</div>
+          <div class="card-label">Total Files</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div class="quick-actions">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Quick Actions</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-button expand="block" class="action-button" (click)="navigateToServices()">
+          <ion-icon name="briefcase-outline" slot="start"></ion-icon>
+          Manage Services
+        </ion-button>
+        <ion-button expand="block" class="action-button" (click)="navigateToSubmissions()">
+          <ion-icon name="document-text-outline" slot="start"></ion-icon>
+          View Submissions
+        </ion-button>
+        <ion-button expand="block" class="action-button" (click)="navigateToFiles()">
+          <ion-icon name="folder-outline" slot="start"></ion-icon>
+          Manage Files
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

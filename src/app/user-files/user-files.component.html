@@ -1,0 +1,86 @@
+<ion-content class="user-files-content">
+  <ion-header class="user-files-header">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/services"></ion-back-button>
+      </ion-buttons>
+      <ion-title class="user-files-title">My Files</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  
+  <div class="user-files-container">
+    <ion-card class="user-files-card">
+      <ion-card-header class="user-files-card-header">
+        <ion-card-title class="user-files-card-title">Your Files</ion-card-title>
+        <ion-card-subtitle class="user-files-card-subtitle">View and download your uploaded files</ion-card-subtitle>
+      </ion-card-header>
+      
+      <ion-card-content class="user-files-card-content">
+        <!-- Search -->
+        <ion-item class="user-files-item">
+          <ion-input 
+            class="user-files-input" 
+            [(ngModel)]="searchTerm" 
+            placeholder="Search files..." 
+            (ionInput)="searchFiles()">
+            <ion-icon name="search" slot="start"></ion-icon>
+          </ion-input>
+        </ion-item>
+        
+        <!-- Status Filter -->
+        <ion-item class="user-files-item">
+          <ion-label class="user-files-label">Filter by Status</ion-label>
+          <ion-select class="user-files-select" [(ngModel)]="statusFilter" (ionChange)="filterFiles()">
+            <ion-select-option value="">All</ion-select-option>
+            <ion-select-option value="active">Active</ion-select-option>
+            <ion-select-option value="inactive">Inactive</ion-select-option>
+          </ion-select>
+        </ion-item>
+        
+        <!-- Files List -->
+        <ion-list class="user-files-list">
+          <ion-item class="user-file-item" *ngFor="let file of filteredFiles">
+            <ion-label>
+              <h2 class="file-name">{{ file.original_name }}</h2>
+              <p class="file-details">Size: {{ formatFileSize(file.size) }} | Uploaded: {{ file.created_at | date:'short' }}</p>
+              <p class="file-status" [ngClass]="'status-' + file.status">{{ file.status | titlecase }}</p>
+            </ion-label>
+            <div class="file-actions">
+              <ion-button class="file-action-button" fill="clear" (click)="downloadFile(file)" [disabled]="file.status !== 'active'">
+                <ion-icon name="download"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-item>
+        </ion-list>
+        
+        <!-- No Files Message -->
+        <ion-item *ngIf="filteredFiles.length === 0" lines="none" class="no-files-item">
+          <ion-label class="no-files-label">No files found</ion-label>
+        </ion-item>
+        
+        <!-- Pagination -->
+        <ion-row class="pagination-row" *ngIf="files.length > 0">
+          <ion-col size="6">
+            <ion-button 
+              class="pagination-button" 
+              fill="outline" 
+              (click)="loadPreviousPage()" 
+              [disabled]="currentPage === 1">
+              Previous
+            </ion-button>
+          </ion-col>
+          <ion-col size="6" class="pagination-info">
+            <span>Page {{ currentPage }} of {{ totalPages }}</span>
+            <ion-button 
+              class="pagination-button" 
+              fill="outline" 
+              (click)="loadNextPage()" 
+              [disabled]="currentPage === totalPages">
+              Next
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
